@@ -1,0 +1,371 @@
+﻿<wpfui:FluentWindow x:Class="EcwidSync.Presentation.MainWindow"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:wpfui="clr-namespace:Wpf.Ui.Controls;assembly=Wpf.Ui"
+    Background="{DynamicResource ApplicationBackgroundBrush}"
+    Foreground="{DynamicResource TextFillColorPrimaryBrush}"
+    Title="Ecwid Sync" Width="Auto" Height="Auto" WindowStartupLocation="CenterScreen">
+
+    <!-- ===================== RESOURCES ===================== -->
+    <wpfui:FluentWindow.Resources>
+
+        <!-- Converter -->
+        <BooleanToVisibilityConverter x:Key="BoolToVis"/>
+
+        <!-- Gradients -->
+        <LinearGradientBrush x:Key="GradBlue" StartPoint="0,0" EndPoint="1,1">
+            <GradientStop Color="#3B82F6" Offset="0"/>
+            <GradientStop Color="#06B6D4" Offset="1"/>
+        </LinearGradientBrush>
+        <LinearGradientBrush x:Key="GradViolet" StartPoint="0,0" EndPoint="1,1">
+            <GradientStop Color="#8B5CF6" Offset="0"/>
+            <GradientStop Color="#A78BFA" Offset="1"/>
+        </LinearGradientBrush>
+        <LinearGradientBrush x:Key="GradGreen" StartPoint="0,0" EndPoint="1,1">
+            <GradientStop Color="#22C55E" Offset="0"/>
+            <GradientStop Color="#10B981" Offset="1"/>
+        </LinearGradientBrush>
+        <LinearGradientBrush x:Key="GradAmber" StartPoint="0,0" EndPoint="1,1">
+            <GradientStop Color="#F59E0B" Offset="0"/>
+            <GradientStop Color="#F97316" Offset="1"/>
+        </LinearGradientBrush>
+
+        <!-- Typography -->
+        <Style x:Key="H1" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="34"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+            <Setter Property="Foreground" Value="White"/>
+        </Style>
+        <Style x:Key="H2" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="18"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+        </Style>
+        <Style x:Key="Subtle" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="12"/>
+            <Setter Property="Foreground" Value="#F3F4F6"/>
+        </Style>
+
+        <!-- Metric card (gradient + shadow + hover) -->
+        <Style x:Key="MetricCard" TargetType="Border">
+            <Setter Property="CornerRadius" Value="18"/>
+            <Setter Property="Padding" Value="16"/>
+            <Setter Property="Margin" Value="8"/>
+            <Setter Property="Effect">
+                <Setter.Value>
+                    <DropShadowEffect BlurRadius="22" Opacity="0.22" ShadowDepth="2"/>
+                </Setter.Value>
+            </Setter>
+            <Setter Property="RenderTransform">
+                <Setter.Value>
+                    <ScaleTransform ScaleX="1" ScaleY="1"/>
+                </Setter.Value>
+            </Setter>
+            <Style.Triggers>
+                <EventTrigger RoutedEvent="MouseEnter">
+                    <BeginStoryboard>
+                        <Storyboard>
+                            <DoubleAnimation Storyboard.TargetProperty="(UIElement.RenderTransform).(ScaleTransform.ScaleX)"
+                                             To="1.02" Duration="0:0:0.12"/>
+                            <DoubleAnimation Storyboard.TargetProperty="(UIElement.RenderTransform).(ScaleTransform.ScaleY)"
+                                             To="1.02" Duration="0:0:0.12"/>
+                        </Storyboard>
+                    </BeginStoryboard>
+                </EventTrigger>
+                <EventTrigger RoutedEvent="MouseLeave">
+                    <BeginStoryboard>
+                        <Storyboard>
+                            <DoubleAnimation Storyboard.TargetProperty="(UIElement.RenderTransform).(ScaleTransform.ScaleX)"
+                                             To="1" Duration="0:0:0.12"/>
+                            <DoubleAnimation Storyboard.TargetProperty="(UIElement.RenderTransform).(ScaleTransform.ScaleY)"
+                                             To="1" Duration="0:0:0.12"/>
+                        </Storyboard>
+                    </BeginStoryboard>
+                </EventTrigger>
+            </Style.Triggers>
+        </Style>
+
+        <!-- Glass section card -->
+        <Style x:Key="GlassCard" TargetType="Border">
+            <Setter Property="CornerRadius" Value="14"/>
+            <Setter Property="Padding" Value="16"/>
+            <Setter Property="Margin" Value="8"/>
+            <Setter Property="Background" Value="#1A1F2A"/>
+            <Setter Property="Effect">
+                <Setter.Value>
+                    <DropShadowEffect BlurRadius="18" Opacity="0.18" ShadowDepth="1"/>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </wpfui:FluentWindow.Resources>
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"></RowDefinition>
+            <RowDefinition></RowDefinition>
+        </Grid.RowDefinitions>
+        <!-- BARRA DE TÍTULO WPF-UI -->
+        <wpfui:TitleBar x:Name="AppTitleBar" Grid.Row="0" Title="Ecwid Sync" Height="40" Margin="0,0,0,8" />
+        <!-- ===================== CONTENT ===================== -->
+        <ScrollViewer VerticalScrollBarVisibility="Auto" Grid.Row="1">
+
+            
+
+            <Grid Margin="8" Grid.Row="1">
+
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="200"/>
+                    <RowDefinition Height="400"/>
+                    <!-- hero -->
+                    <RowDefinition Height="Auto"/>
+                    <!-- row 1 -->
+                    <RowDefinition Height="Auto"/>
+                    <!-- row 2 -->
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+
+
+                <!-- ===== ROW 1: DataGrid Fronecedores ===== -->
+                <Grid Grid.Row="0" Margin="8,16,8,8">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition/>
+                        <ColumnDefinition/>
+                        <ColumnDefinition/>
+                        <ColumnDefinition/>
+                        <ColumnDefinition/>
+                    </Grid.ColumnDefinitions>
+
+                    <!-- Categorias -->
+                    <Border Style="{StaticResource MetricCard}" Background="{StaticResource GradBlue}">
+                        <StackPanel>
+                            <TextBlock Text="🗂️ Categorias" Style="{StaticResource Subtle}"/>
+                            <TextBlock Text="{Binding TotalCategories}" Style="{StaticResource H1}"/>
+                            <TextBlock Style="{StaticResource Subtle}" Margin="0,6,0,0">
+                            <Run Text="Última atualização: "/><Run Text="{Binding LastCategoryUpdatedDisplay}"/>
+                            </TextBlock>
+                            <TextBlock Style="{StaticResource Subtle}">
+                            <Run Text="Último sync: "/><Run Text="{Binding LastCategoriesSyncDisplay}"/>
+                            </TextBlock>
+                        </StackPanel>
+                    </Border>
+
+                    <!-- Produtos -->
+                    <Border Grid.Column="1" Style="{StaticResource MetricCard}" Background="{StaticResource GradViolet}">
+                        <StackPanel>
+                            <TextBlock Text="🛒 Produtos" Style="{StaticResource Subtle}"/>
+                            <TextBlock Text="{Binding TotalProducts}" Style="{StaticResource H1}"/>
+                            <TextBlock Style="{StaticResource Subtle}" Margin="0,6,0,0">
+                            <Run Text="Última atualização: "/><Run Text="{Binding LastProductUpdatedDisplay}"/>
+                            </TextBlock>
+                            <TextBlock Style="{StaticResource Subtle}">
+                            <Run Text="Último sync: "/><Run Text="{Binding LastProductsSyncDisplay}"/>
+                            </TextBlock>
+                        </StackPanel>
+                    </Border>
+
+                    <!-- Ativos/Inativos -->
+                    <Border Grid.Column="2" Style="{StaticResource MetricCard}" Background="{StaticResource GradGreen}">
+                        <StackPanel>
+                            <TextBlock Text="✅ Ativos / ❌ Inativos" Style="{StaticResource Subtle}"/>
+                            <TextBlock Style="{StaticResource H1}">
+                            <Run Text="{Binding EnabledProducts}"/><Run Text=" / "/><Run Text="{Binding DisabledProducts}"/>
+                            </TextBlock>
+                            <TextBlock Style="{StaticResource Subtle}" Text="Estado dos produtos" Margin="0,6,0,0"/>
+                        </StackPanel>
+                    </Border>
+
+                    <!-- Ligações -->
+                    <Border Grid.Column="3" Style="{StaticResource MetricCard}" Background="{StaticResource GradAmber}">
+                        <StackPanel>
+                            <TextBlock Text="🔗 Ligações Prod–Cat" Style="{StaticResource Subtle}"/>
+                            <TextBlock Text="{Binding TotalLinks}" Style="{StaticResource H1}"/>
+                            <wpfui:Button Content="Atualizar painel" Margin="0,8,0,0" Width="160"
+                                      Command="{Binding RefreshDashboardCommand}"/>
+                        </StackPanel>
+                    </Border>
+
+                    <!-- Janelas -->
+                    <Border Grid.Column="4" Style="{StaticResource MetricCard}" Background="{StaticResource GradAmber}">
+                        <wpfui:Button Content="Gerir Categorias" Command="{Binding AbrirCategoriasCommand}" Appearance="Light" />
+                    </Border>
+
+
+                </Grid>
+                <!-- ===== HERO: MÉTRICAS ===== -->
+                <Border Grid.Row="1" Style="{StaticResource GlassCard}">
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="*"/>
+                            <RowDefinition Height="Auto"/>
+                        </Grid.RowDefinitions>
+
+                        <!-- Filtros -->
+                        <StackPanel  Grid.Row="0" Orientation="Horizontal" Margin="0,0,0,8">
+                            <!-- Combo de fornecedores (WPF-UI) -->
+                            <ComboBox Width="260" Height="40" ItemsSource="{Binding SupplierList}" SelectedValuePath="SupplierId" DisplayMemberPath="Name" SelectedValue="{Binding SelectedSupplierId, Mode=TwoWay}" />
+                            <!-- Pesquisa (WPF-UI) -->
+                            <wpfui:TextBox Width="300" Height="40" Margin="8,0,0,0" PlaceholderText="Pesquisa (código, MPN, marca, nome, EAN)" Text="{Binding SupplierSearch, UpdateSourceTrigger=PropertyChanged}"/>
+                            <wpfui:Button Height="40" Margin="8,0,0,0" Content="Atualizar" Command="{Binding SupplierRefreshItemsCommand}"/>
+                            <wpfui:Button Height="40" Margin="8,0,0,0" Content="Carregar fornecedores" Command="{Binding SupplierLoadSuppliersCommand}"/>
+                            <TextBlock Margin="12,0,0,0" VerticalAlignment="Center" Opacity="0.7">
+                                 <Run Text="Total: "/><Run Text="{Binding SupplierItemsTotal}"/>
+                            </TextBlock>
+                        </StackPanel>
+
+
+                        <!-- Opções de página -->
+                        <StackPanel Grid.Row="1" Orientation="Horizontal" Margin="0,6,0,6">
+                            <TextBlock VerticalAlignment="Center" Opacity="0.7" Text="Página:"/>
+                            <wpfui:Button Content="◀" Width="40" Height="40" Command="{Binding SupplierPrevPageCommand}" Margin="6,0,0,0"/>
+                            <wpfui:Button Content="▶" Width="40" Height="40" Command="{Binding SupplierNextPageCommand}" Margin="6,0,0,0"/>
+                            <TextBlock VerticalAlignment="Center" Opacity="0.7" Margin="8,0,0,0">
+                                <Run Text="Registos: "/>
+                                <Run Text="{Binding SupplierSkip}"/><Run Text=" – "/>
+                                <Run Text="{Binding SupplierTake}"/>
+                            </TextBlock>
+                            <ComboBox Width="90" Height="40" Margin="8,0,0,0" ItemsSource="{Binding PageSizeOptions}" SelectedItem="{Binding SupplierTake, Mode=TwoWay}"/>
+                        </StackPanel>
+
+
+                        <!-- DataGrid -->
+                        <DataGrid Grid.Row="2" ItemsSource="{Binding SupplierItems}" AutoGenerateColumns="False" CanUserAddRows="False" CanUserDeleteRows="False" IsReadOnly="True" HeadersVisibility="Column" RowHeaderWidth="0" Margin="0,6,0,6" EnableRowVirtualization="True" EnableColumnVirtualization="True">
+                            <DataGrid.Columns>
+                                <DataGridTextColumn Header="Código" Binding="{Binding SupplierCode}" Width="120"/>
+                                <DataGridTextColumn Header="MPN" Binding="{Binding ManufacturerPartNo}" Width="120"/>
+                                <DataGridTextColumn Header="Marca" Binding="{Binding Brand}" Width="100"/>
+                                <DataGridTextColumn Header="Nome" Binding="{Binding Name}" Width="*"/>
+                                <DataGridTextColumn Header="EAN" Binding="{Binding Ean}" Width="120"/>
+                                <DataGridTextColumn Header="Preço" Binding="{Binding Price, StringFormat={}{0:0.00}}" Width="80"/>
+                                <DataGridTextColumn Header="Stock1" Binding="{Binding Stock1}" Width="70"/>
+                                <DataGridTextColumn Header="Stock2" Binding="{Binding Stock2}" Width="70"/>
+                                <DataGridTextColumn Header="Peso(kg)" Binding="{Binding WeightKg, StringFormat={}{0:0.000}}" Width="90"/>
+                                <DataGridTextColumn Header="Importado" Binding="{Binding ImportedAtUtc, StringFormat={}{0:yyyy-MM-dd HH:mm}}" Width="150"/>
+                            </DataGrid.Columns>
+                        </DataGrid>
+
+                        <!-- Hint -->
+                        <TextBlock Grid.Row="3" Opacity="0.6" FontSize="12" Text="Dica: ajuste o tamanho da página e use pesquisa para filtrar rapidamente. ‘Carregar fornecedores’ atualiza a lista (nome, total e última importação)."/>
+                    </Grid>
+                </Border>
+                <!-- ===== ROW 2: DIAGNÓSTICO + CATEGORIAS ===== -->
+                <Grid Grid.Row="2" Margin="0,8,0,0">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition/>
+                        <ColumnDefinition/>
+                    </Grid.ColumnDefinitions>
+
+                    <!-- Diagnóstico -->
+                    <Border Grid.Column="0" Style="{StaticResource GlassCard}">
+                        <StackPanel>
+                            <TextBlock Style="{StaticResource H2}" Text="🔎 Diagnóstico" Margin="0,0,0,8"/>
+                            <TextBlock Opacity="0.8" Text="Testes rápidos de ligação e leitura básica." Margin="0,0,0,16"/>
+                            <WrapPanel ItemWidth="270" ItemHeight="36">
+                                <wpfui:Button Content="Testar ligação (/profile)" Appearance="Primary"
+                                          Command="{Binding TestarLigacaoCommand}"/>
+                                <wpfui:Button Content="Categorias: 1.ª página (vista rápida)" Margin="8,0,0,0"
+                                          Command="{Binding CategoriasPrimeiraPaginaCommand}"/>
+                                <wpfui:Button Content="1.ª página (vista rápida)"
+                                          Command="{Binding ProdutosPrimeiraPaginaCommand}"/>
+                            </WrapPanel>
+                        </StackPanel>
+                    </Border>
+
+                    <!-- Categorias -->
+                    <Border Grid.Column="1" Style="{StaticResource GlassCard}">
+                        <StackPanel>
+                            <TextBlock Style="{StaticResource H2}" Text="🗂️ Categorias" Margin="0,0,0,8"/>
+                            <TextBlock Opacity="0.8" Text="Importação integral e persistência em base de dados." Margin="0,0,0,16"/>
+                            <WrapPanel ItemWidth="270" ItemHeight="36">
+                                <wpfui:Button Content="TUDO → ficheiro (JSON)"
+                                          Command="{Binding CategoriasDescarregarTodasCommand}"/>
+                                <wpfui:Button Content="Base de Dados (SQL Exp)" Appearance="Primary" Margin="8,0,0,0"
+                                          Command="{Binding CategoriasGuardarBdCommand}"/>
+                            </WrapPanel>
+                        </StackPanel>
+                    </Border>
+                </Grid>
+
+                <!-- ===== ROW 3: PRODUTOS + SYNC ===== -->
+                <Grid Grid.Row="3" Margin="0,8,0,16">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition/>
+                        <ColumnDefinition/>
+                    </Grid.ColumnDefinitions>
+
+                    <!-- Produtos -->
+                    <Border Grid.Column="0" Style="{StaticResource GlassCard}">
+                        <StackPanel>
+                            <TextBlock Style="{StaticResource H2}" Text="🛒 Produtos" Margin="0,0,0,8"/>
+                            <TextBlock Opacity="0.8" Text="Leitura, exportação e gravação em BD." Margin="0,0,0,16"/>
+                            <WrapPanel ItemWidth="270" ItemHeight="36">
+
+                                <wpfui:Button Content="TUDO → ficheiro (JSON)" Margin="8,0,0,0"
+                                          Command="{Binding ProdutosDescarregarTodasCommand}"/>
+                                <wpfui:Button Content="TUDO → Base de Dados" Appearance="Primary" Margin="8,0,0,0"
+                                          Command="{Binding ProdutosGuardarBdCommand}"/>
+                            </WrapPanel>
+                        </StackPanel>
+                    </Border>
+
+                    <!-- Sync & Utilitários -->
+                    <Border Grid.Column="1" Style="{StaticResource GlassCard}">
+                        <StackPanel>
+                            <TextBlock Style="{StaticResource H2}" Text="🔁 Sync e Utilitários" Margin="0,0,0,8"/>
+                            <TextBlock Opacity="0.8" Text="Ferramentas auxiliares: sincronização, logs, configurações."
+                                   Margin="0,0,0,16"/>
+                            <WrapPanel ItemWidth="270" ItemHeight="36">
+                                <wpfui:Button Content="Sincronizar Tudo (Categorias + Produto)" Appearance="Primary"
+                                          Command="{Binding SincronizarTudoCommand}"/>
+                                <wpfui:Button Content="Atualizar painel" Margin="8,0,0,0"
+                                          Command="{Binding RefreshDashboardCommand}"/>
+                            </WrapPanel>
+                        </StackPanel>
+                    </Border>
+                </Grid>
+
+
+                <!-- ===== ROW 4: FORNECEDORES ===== -->
+                <Grid Grid.Row="4" Margin="0,8,0,16">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition/>
+                        <ColumnDefinition/>
+                    </Grid.ColumnDefinitions>
+
+                    <Border Grid.Column="0" Style="{StaticResource GlassCard}">
+                        <StackPanel>
+                            <TextBlock Style="{StaticResource H2}" Text="📦 Fornecedores (staging)" Margin="0,0,0,8"/>
+                            <TextBlock Opacity="0.8"
+           Text="Importa ficheiros dos fornecedores para a tabela de staging (SupplierItems)."
+           Margin="0,0,0,16"/>
+                            <WrapPanel ItemWidth="270" ItemHeight="36">
+                                <wpfui:Button Content="Importar EET (CSV)" Appearance="Primary"
+              Command="{Binding ImportarEetCommand}"/>
+                                <wpfui:Button Content="Importar TXT (Fornecedor)" Margin="8,0,0,0"
+              Command="{Binding ImportarAlsoCommand}"/>
+                            </WrapPanel>
+                            <TextBlock Opacity="0.6" FontSize="12" Margin="0,10,0,0"
+           Text="Dica: podes voltar a importar o mesmo ficheiro — o par (SupplierId, SupplierCode) é único; linhas existentes são atualizadas."/>
+                        </StackPanel>
+                    </Border>
+                </Grid>
+
+
+                <!-- Host para ContentDialog do WPF-UI -->
+                <ContentPresenter x:Name="RootDialogHost" Grid.RowSpan="4" Margin="0,0,0,200"/>
+
+                <!-- ===== BUSY OVERLAY ===== -->
+                <!--<Grid x:Name="BusyOverlay"
+      Visibility="{Binding IsBusy, Converter={StaticResource BoolToVis}}"
+      Background="#66000000"
+      IsHitTestVisible="False">
+                
+                <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center" >
+                    <wpfui:ProgressRing IsIndeterminate="True" Width="42" Height="42"/>
+                    <TextBlock Text="A sincronizar..." Foreground="White" FontWeight="SemiBold"/>
+                </StackPanel>
+            </Grid>-->
+            </Grid>
+
+        </ScrollViewer>
+    </Grid>
+</wpfui:FluentWindow>
